@@ -1,16 +1,22 @@
-"""Warm as Toast -- writes the entry text to /output/entry.txt."""
+"""Warm as Toast — a one-line excuse for being late.
+
+The cat has claimed the shoes by sitting on them; they are hers,
+warm as toast, until she chooses to move.
+"""
+
 import os
+from pathlib import Path
 
-TEXT = 'Running late: my cat is asleep on both shoes, warm as toast, and moving her would legally make me the villain.'
-LIMIT = 159
+ENTRY = "I was ready on time, but the cat sat on my shoes and legally that makes them hers until she moves."
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip()
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    print(ENTRY)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        destination = Path(output_dir)
+        destination.mkdir(parents=True, exist_ok=True)
+        (destination / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
